@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Plane Problem</title>
+<meta name="description" content="Why does boarding a plane take so long? Play with a boarding simulator and find the fastest line-up.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header>
+  <p class="kicker">An explorable explanation</p>
+  <h1>The Plane Problem</h1>
+  <p class="lede">You have 120 people, one narrow aisle, and a bunch of carry-on bags. In what order should they get on the plane?</p>
+</header>
+
+<section>
+  <h2>1. Make a guess</h2>
+  <p>Airlines have tried many boarding orders. Before you play, pick the one you think is <b>fastest</b>. We will check later.</p>
+  <form id="guess" class="choices"></form>
+</section>
+
+<section>
+  <h2>2. Watch a plane fill up</h2>
+  <p>Each dot is a passenger. Its color shows when it boarded (red first, purple last). The door is on the left. A dot with an <span class="tag stow">orange ring</span> is putting a bag in the overhead bin. A <span class="tag shuf">red ring</span> means the people already seated must stand up to let them in.</p>
+  <div class="controls">
+    <select id="strategy"></select>
+    <button id="play">▶ Play</button>
+    <button id="reset">↺ Reset</button>
+    <label>Speed <input id="speed" type="range" min="1" max="40" value="8"></label>
+    <label><input id="nobags" type="checkbox"> No carry-on bags</label>
+  </div>
+  <canvas id="plane" width="960" height="250"></canvas>
+  <p class="clock">Time: <b id="clock">0:00</b> · Seated: <b id="seated">0</b>/120 · Waiting at the door: <b id="queue">120</b></p>
+  <p>Try <b>Back-to-front</b> first. It sounds smart: the people at the back go first, so nobody walks past anyone. Now watch the aisle. Everyone in a group wants the same few rows, so they all stop in the same place. One person stows a bag, and the whole line behind them waits.</p>
+  <p>Now tick <b>No carry-on bags</b> and run it again. Without bags, boarding is much faster. Bags are the real problem, and the boarding order decides how many people can stow at the same time.</p>
+</section>
+
+<section>
+  <h2>3. Two things that slow you down</h2>
+  <div class="cards">
+    <div class="card"><h3>Aisle blocking</h3><p>The aisle is one person wide. If you stop to stow a bag, nobody behind you can pass. The best order lets many people stow bags <i>at once</i>, in different rows.</p></div>
+    <div class="card"><h3>Seat shuffling</h3><p>If you have the window seat and the aisle seat is already taken, that person must get up, step into the aisle, and sit back down. Boarding windows first fixes this.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>4. The big race</h2>
+  <p>One run can be lucky. Let's board 40 different planes with each method. Every method gets the same passengers with the same bags, so the race is fair.</p>
+  <button id="race">🏁 Run the race</button>
+  <div id="bars" class="bars"></div>
+  <p id="verdict" class="verdict"></p>
+</section>
+
+<section>
+  <h2>5. Fill in the blanks: the optimal line-up</h2>
+  <p>The winner is the <b>Steffen method</b>, found by astrophysicist Jason Steffen in 2008. It uses three rules:</p>
+  <ol>
+    <li><b>Windows, then middles, then aisles</b>, so nobody has to shuffle.</li>
+    <li><b>Every other row, back to front.</b> People next to each other in line sit 2 rows apart, so they all have room to stow bags at the same time.</li>
+    <li><b>One side, then the other</b> (F side first, then A side).</li>
+  </ol>
+  <p>Here is a small plane with 6 rows. Some of the boarding numbers are filled in. Fill in the blanks!</p>
+  <div id="puzzle" class="puzzle"></div>
+  <div class="controls">
+    <button id="check">✔ Check</button>
+    <button id="hint">💡 Hint</button>
+    <button id="answer">Show answer</button>
+  </div>
+  <p id="puzzleMsg" class="verdict"></p>
+</section>
+
+<section>
+  <h2>6. Design your own line-up</h2>
+  <p>Click seats in the order people should board. You don't have to fill all 120 seats: the blanks get filled at random when you test. Can you beat random? Can you beat Steffen?</p>
+  <div id="builder" class="builder"></div>
+  <div class="controls">
+    <button id="undo">Undo</button>
+    <button id="clear">Clear</button>
+    <button id="fillSteffen">Fill the blanks Steffen's way</button>
+    <button id="watchMine">▶ Watch mine</button>
+    <button id="testMine">🏁 Race mine</button>
+  </div>
+  <p id="mineMsg" class="verdict"></p>
+</section>
+
+<section>
+  <h2>7. So why don't airlines do this?</h2>
+  <p>In a real test with 72 people in a mock plane, Steffen's method was almost twice as fast as boarding in blocks from the back. But real passengers are messy:</p>
+  <ul>
+    <li><b>Families and friends</b> want to board together, and that breaks the pattern.</li>
+    <li><b>Priority boarding is money.</b> Airlines sell early boarding, so they can't line everyone up by seat.</li>
+    <li><b>Lining people up</b> one by one at the gate takes staff and time.</li>
+  </ul>
+  <p>That's why many airlines use simpler tricks like WilMA (window-middle-aisle), which keeps most of the gain with only three groups. And some, like Southwest, skip assigned seats entirely, which is a lot like the random strategy above.</p>
+</section>
+
+<section>
+  <h2>Read more</h2>
+  <ul class="links">
+    <li>Jason Steffen, <a href="https://arxiv.org/abs/0802.0733">Optimal boarding method for airline passengers</a> (2008)</li>
+    <li>Steffen &amp; Hotchkiss, <a href="https://arxiv.org/abs/1108.5211">Experimental test of airplane boarding methods</a> (2011)</li>
+    <li>Bachmat et al., <a href="https://arxiv.org/abs/physics/0512020">Analysis of airplane boarding via space-time geometry and random matrix theory</a> (2006): why back-to-front is slow</li>
+    <li>Van den Briel et al., <a href="https://doi.org/10.1287/inte.1050.0135">America West Airlines develops efficient boarding strategies</a> (2005): the reverse pyramid</li>
+    <li>Jaehn &amp; Neumann, <a href="https://doi.org/10.1016/j.ejor.2014.12.008">Airplane boarding</a> (2015): a survey of all the methods</li>
+    <li>CGP Grey, <a href="https://www.youtube.com/watch?v=oAHbLRjF0vo">The Better Boarding Method Airlines Won't Use</a> (video)</li>
+    <li>Nicky Case, <a href="https://blog.ncase.me/explorable-explanations/">Explorable Explanations</a></li>
+  </ul>
+  <p class="small">How the model works: the plane has 20 rows of 6 seats. Walking one row takes 1 second. 80% of people carry a bag that takes 3 to 10 seconds to stow. Each seated person in your way costs 4 seconds. Source: <a href="sim.js">sim.js</a>.</p>
+</section>
+
+</main>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
